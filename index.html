@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#12352c">
+  <title>KAMP Live Shopping Recap</title>
+  <meta name="description" content="GMV, top products, and the order reconciliation for KAMP’s sample live stream.">
+  <link rel="stylesheet" href="style.css">
+  <script src="recap.js" defer></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="masthead">
+      <p class="eyebrow">KAMP / LIVE SHOPPING CHALLENGE</p>
+      <h1>Live stream recap</h1>
+      <p class="date">November 14, 2026 · 19:00–22:00 · UTC−05:00</p>
+      <dl class="metrics">
+        <div><dt>Stream GMV</dt><dd>$42,124.45</dd></div>
+        <div><dt>Included orders</dt><dd>1,800</dd></div>
+        <div><dt>Peak block</dt><dd><span>$3,213.55</span><small>20:30–20:40</small></dd></div>
+      </dl>
+    </header>
+
+    <div class="overview">
+      <section class="panel chart-panel" aria-labelledby="chart-title">
+        <h2 id="chart-title">GMV by 10-minute block</h2>
+        <div class="selection" aria-live="polite">
+          <strong id="selected-gmv">$3,213.55</strong>
+          <span id="selected-detail">20:30–20:40 · 151 orders</span>
+        </div>
+        <div class="chart">
+          <div class="y-axis" aria-hidden="true">
+            <span>$4,000</span><span>$3,000</span><span>$2,000</span><span>$1,000</span><span>$0</span>
+          </div>
+          <div class="plot">
+            <div class="bars" id="bars" aria-label="Select a block to show its GMV and orders"></div>
+            <div class="x-axis" aria-hidden="true"><span>19:00</span><span>20:00</span><span>21:00</span><span>22:00</span></div>
+          </div>
+        </div>
+        <details>
+          <summary>View all 18 blocks</summary>
+          <table aria-label="GMV and orders by ten-minute block">
+            <thead><tr><th scope="col">Block</th><th scope="col">Orders</th><th scope="col">GMV</th></tr></thead>
+            <tbody id="block-table"></tbody>
+          </table>
+        </details>
+      </section>
+
+      <section class="panel products" aria-labelledby="products-title">
+        <h2 id="products-title">Top 3 products</h2>
+        <p class="subline">58.7% of stream GMV combined</p>
+        <ol class="ranking">
+          <li><span>Watercolor Pan Kit</span><strong>$12,142.20</strong></li>
+          <li><span>Glitter Gel Pen Set (24 ct)</span><strong>$6,299.40</strong></li>
+          <li><span>Mini Easel Bundle</span><strong>$6,286.60</strong></li>
+        </ol>
+        <div class="host-note">
+          <h3>For the next stream</h3>
+          <p>Lead with a Watercolor Pan Kit demo. It led 16 of 18 blocks. Test a Paint Marker 12 Pack demo midstream. It ranked second in both the 20:30 and 20:40 blocks.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel methodology" aria-labelledby="method-title">
+      <div class="method-intro">
+        <div>
+          <h2 id="method-title">How the orders were counted</h2>
+          <p>GMV is quantity × unit price minus the line discount, in USD. The three-hour window follows the order timestamps. Each block includes its start and excludes its end.</p>
+        </div>
+        <a class="download" href="kamp-live-stream.xlsx" download>Download audit workbook</a>
+      </div>
+      <dl class="rules">
+        <div><dt>111 cancellations</dt><dd>Counted zero GMV because the orders were cancelled.</dd></div>
+        <div><dt>88 refunded orders</dt><dd>Counted zero GMV and treated the status as a full reversal because the export gives no refund amount or date.</dd></div>
+        <div><dt>1 exact duplicate</dt><dd>Dropped the second copy of KO-10301. The first copy remains classified as refunded.</dd></div>
+        <div><dt>1 pre-stream test</dt><dd>Excluded KO-TEST1. It was explicitly marked as a test and placed at 18:41.</dd></div>
+        <div><dt>1 missing quantity</dt><dd>Excluded KO-11100 to avoid guessing. One unit would add $6.00 to 20:30–20:40 and leave product ranks unchanged.</dd></div>
+        <div><dt>3 formatting fixes</dt><dd>Parsed the $6.00 unit price, trimmed and lowercased “ Completed ”, and interpreted 8:47 PM as 20:47 at the export’s UTC−05:00 offset.</dd></div>
+      </dl>
+      <p class="reconcile">All 2,002 source rows are accounted for. The time blocks and the product totals both reconcile to $42,124.45.</p>
+      <a class="source" href="https://agencykamp.com/careers/challenge/kamp-live-orders-sample.csv">Source CSV from KAMP</a>
+    </section>
+  </main>
+</body>
+</html>
